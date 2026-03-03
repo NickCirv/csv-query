@@ -1,0 +1,28 @@
+{
+  "name": "csv-query",
+  "version": "1.0.0",
+  "description": "Query CSV files with SQL. SELECT, WHERE, GROUP BY, JOIN. Zero dependencies.",
+  "type": "module",
+  "bin": {
+    "csv-query": "./index.js",
+    "cq": "./index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "developer-tools",
+    "cli",
+    "nodejs",
+    "zero-dependencies",
+    "csv",
+    "sql",
+    "data",
+    "query"
+  ],
+  "author": "NickCirv",
+  "license": "MIT",
+  "files": [
+    "index.js"
+  ]
+}
