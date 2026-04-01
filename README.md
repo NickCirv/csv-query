@@ -1,3 +1,5 @@
+![Banner](banner.svg)
+
 # csv-query
 
 > Query CSV files with SQL. SELECT, WHERE, GROUP BY, JOIN. Zero dependencies.
