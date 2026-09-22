@@ -1,58 +1,90 @@
-<div align="center">
+![Nicholas Ashkar — csv-query](assets/nicholas-ashkar/banner.png)
 
 # csv-query
 
-**Run SQL queries against CSV files — no database, no install, zero dependencies.**
+Runs a small SQL-like query language over local CSV data.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-0B0A09?style=flat-square)](LICENSE)
-[![Node](https://img.shields.io/badge/node-%3E%3D18-0B0A09?style=flat-square&logo=node.js)](https://nodejs.org)
 
-</div>
 
-## Install
 
-```bash
-# Run without installing
-npx github:NickCirv/csv-query "SELECT * FROM data.csv"
 
-# Install globally for the short alias
-npm install -g github:NickCirv/csv-query
-cq "SELECT * FROM data.csv"
-```
 
-## Usage
 
-```bash
-# Filter and sort
-cq "SELECT name, age FROM data.csv WHERE age > 25 ORDER BY age DESC LIMIT 10"
+<a id="usage"></a>
 
-# Aggregate by group
-cq "SELECT country, COUNT(*) as count FROM data.csv GROUP BY country ORDER BY count DESC"
+<a id="filter-and-sort"></a>
 
-# Join two CSV files
-cq "SELECT * FROM orders.csv JOIN customers.csv ON orders.customer_id = customers.id"
+<a id="aggregate-by-group"></a>
 
-# Output as JSON
-cq "SELECT * FROM data.csv" --format json
+<a id="join-two-csv-files"></a>
 
-# Save results to a file
-cq "SELECT * FROM data.csv WHERE active = 'true'" --output active.csv
-```
+<a id="output-as-json"></a>
 
-| Flag | Description |
-|------|-------------|
-| `--format <table\|csv\|json\|tsv>` | Output format (default: `table`) |
-| `--output <file>` | Save results to file |
-| `--delimiter <char>` | Input CSV delimiter (default: `,`) |
-| `--no-header` | Treat first row as data, not headers (columns become `col1`, `col2`, …) |
-| `--null <value>` | Treat this string value as NULL |
-| `--help`, `-h` | Show help |
-| `--version`, `-v` | Show version |
+<a id="save-results-to-a-file"></a>
 
 ## What it does
 
-`csv-query` is a self-contained SQL engine written in pure Node.js. It parses RFC 4180 CSV files, handles quoted fields and embedded commas, auto-coerces numeric strings for comparison operators, and renders ANSI-colored tables (automatically disabled when piping). Supports SELECT, WHERE, GROUP BY, ORDER BY, LIMIT/OFFSET, aggregates (COUNT/SUM/AVG/MIN/MAX), DISTINCT, LIKE, IS NULL, and INNER/LEFT JOIN across two CSV files.
+- SELECT/WHERE.
+- Grouping and aggregates.
+- Ordering/limits.
+- Joins.
+- Table, CSV, TSV and JSON output.
 
----
 
-<sub>Zero dependencies · Node ≥18 · MIT · by <a href="https://github.com/NickCirv">NickCirv</a></sub>
+
+
+<a id="install"></a>
+
+<a id="run-without-installing"></a>
+
+<a id="install-globally-for-the-short-alias"></a>
+
+## Quickstart
+
+Prerequisites: Node.js `>=20` and npm. The checkout below pins the source used for this documentation.
+
+```sh
+git clone https://github.com/NickCirv/csv-query.git
+cd csv-query
+git checkout 89ef0f5dd7de945ccfc58f6788fde03c1a926749
+```
+
+In the cloned directory:
+
+Save this small fixture as `people.csv`:
+
+```csv
+name,age
+Ada,36
+Sam,20
+```
+
+```sh
+node index.js "SELECT name, age FROM people.csv WHERE age > 25"
+```
+
+**Expected behavior (illustrative, not captured):** With the two-row fixture above, selects the matching person's name and age.
+
+Examples are source-inspected, **not runtime-tested**. See the research record for verification gaps.
+
+## Boundaries and data
+
+The parser implements its own SQL subset and type coercion, not a database engine. Large inputs are processed in memory; quoted fields and joins need representative fixtures.
+
+## Development
+
+The manifest defines `npm test` as:
+
+```sh
+node --test
+```
+
+The captured suite is a smoke check, not end-to-end behavior coverage. Examples include “entry is valid JavaScript”. Tests were not run for this documentation revision.
+
+See [implementation and command reference](docs/REFERENCE.md) for the package scripts and inspected interfaces, and [research record](docs/RESEARCH.md) for the pinned source, document decisions and unresolved checks.
+
+## License and contact
+
+See [LICENSE](LICENSE) for the original terms and attribution. Legal text is unchanged.
+
+[Nicholas Ashkar](https://nicholashkar.com/) · [Discuss a project](https://nicholashkar.com/#oxblood-contact)
